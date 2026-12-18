@@ -127,6 +127,26 @@ button { font: inherit; color: inherit; }
 .site-footer__brand { margin: 0; font-family: var(--serif); color: #fff; letter-spacing: .06em; }
 .site-footer__note { margin: 6px 0 0; font-size: 13px; }
 
+.site-footer__wa {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 14px;
+  color: #fff; text-decoration: none; font-size: 15px; letter-spacing: .06em;
+  border-bottom: 1px solid var(--gold); padding-bottom: 2px;
+}
+.site-footer__wa svg { color: var(--gold-soft); }
+.site-footer { padding-bottom: 110px; }
+
+/* WhatsApp flotante */
+.wa-float {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 18px 12px 14px; border-radius: 999px;
+  background: #25d366; color: #fff; text-decoration: none;
+  font-size: 13px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+}
+.wa-float:hover { background: #1ebe5b; }
+@media (max-width: 340px) { .wa-float__label { display: none; } .wa-float { padding: 14px; } }
+
 /* Detalle */
 .detail {
   width: 100%; max-width: 1040px; max-height: 100dvh; margin: auto;

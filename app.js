@@ -18,6 +18,8 @@
       orderSoldout: "Agotada",
       soldoutHint: "Esta camiseta ya no está disponible.",
       footer: "Pedidos y consultas por WhatsApp.",
+      contact: "Escríbenos",
+      generalMsg: "Hola Plan Fútbol, vi su catálogo de camisetas y quiero más información. Por favor contáctame.",
       close: "Cerrar",
       views: ["frente", "espalda", "detalle"],
       photo: "foto",
@@ -43,6 +45,8 @@
       orderSoldout: "Sold out",
       soldoutHint: "This shirt is no longer available.",
       footer: "Orders and enquiries via WhatsApp.",
+      contact: "Message us",
+      generalMsg: "Hi Plan Fútbol, I saw your shirt catalogue and would like more information. Please contact me.",
       close: "Close",
       views: ["front", "back", "detail"],
       photo: "photo",
@@ -94,7 +98,16 @@
       if (typeof v === "string") el.textContent = v;
     });
     $("detail-close").setAttribute("aria-label", t("close"));
+    updateGeneralWa();
     if (state.data) { renderFilters(); renderGrid(); if (dlg.open) renderDetail(); }
+  }
+
+  /* ---------- WhatsApp general (botón flotante y pie de página) ---------- */
+  var WA_DEFAULT = "61415564469";
+  function waNumber() { return (state.data && state.data.whatsapp) || WA_DEFAULT; }
+  function updateGeneralWa() {
+    var url = "https://wa.me/" + waNumber() + "?text=" + encodeURIComponent(t("generalMsg"));
+    document.querySelectorAll(".js-wa-general").forEach(function (a) { a.href = url; });
   }
 
   /* ---------- Carga diferida (nativa del navegador) ---------- */
@@ -242,7 +255,7 @@
     } else {
       var label = name(p);
       wa.removeAttribute("aria-disabled"); wa.tabIndex = 0;
-      wa.href = "https://wa.me/" + state.data.whatsapp + "?text=" + encodeURIComponent(t("msg")(label, state.size));
+      wa.href = "https://wa.me/" + waNumber() + "?text=" + encodeURIComponent(t("msg")(label, state.size));
       hint.textContent = p.tallas && p.tallas.length > 1 && !state.size ? t("chooseSize") : "";
     }
   }
@@ -269,6 +282,7 @@
     .then(function (data) {
       state.data = data;
       statusEl.hidden = true;
+      updateGeneralWa();
       renderFilters(); renderGrid();
       var id = decodeURIComponent(location.hash.slice(1));
       if (id) openDetail(id, true);
