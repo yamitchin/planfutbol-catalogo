@@ -234,7 +234,9 @@
       "año": 2026,
       "categoría": "Otros",
       "precio": 65,
-      "tallas": [],
+      "tallas": [
+        "M"
+      ],
       "fotos": [
         "images/australia-2026-home-1.webp",
         "images/australia-2026-home-2.webp"
