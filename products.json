@@ -227,6 +227,21 @@
       "disponible": true
     },
     {
+      "id": "australia-2026-home",
+      "nombre": "Australia Local 2026",
+      "nombre_en": "Australia Home 2026",
+      "equipo": "Australia",
+      "año": 2026,
+      "categoría": "Otros",
+      "precio": 65,
+      "tallas": [],
+      "fotos": [
+        "images/australia-2026-home-1.webp",
+        "images/australia-2026-home-2.webp"
+      ],
+      "disponible": true
+    },
+    {
       "id": "intermiami-2026-messi",
       "nombre": "Inter Miami Tercera 2026 – Messi",
       "nombre_en": "Inter Miami Third 2026 – Messi",
