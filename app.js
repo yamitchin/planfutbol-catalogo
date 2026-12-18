@@ -97,19 +97,14 @@
     if (state.data) { renderFilters(); renderGrid(); if (dlg.open) renderDetail(); }
   }
 
-  /* ---------- Carga diferida ---------- */
-  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (!en.isIntersecting) return;
-      en.target.querySelectorAll("img[data-src]").forEach(load);
-      io.unobserve(en.target);
-    });
-  }, { rootMargin: "300px 0px" }) : null;
-
-  function load(img) {
-    img.addEventListener("load", function () { img.classList.add("is-loaded"); }, { once: true });
+  /* ---------- Carga diferida (nativa del navegador) ---------- */
+  function load(img, eager) {
+    var done = function () { img.classList.add("is-loaded"); };
+    img.addEventListener("load", done, { once: true });
+    img.loading = eager ? "eager" : "lazy";
     img.src = img.dataset.src;
     img.removeAttribute("data-src");
+    if (img.complete && img.naturalWidth) done();
   }
 
   /* ---------- Render ---------- */
@@ -174,8 +169,7 @@
       li.appendChild(btn);
       grid.appendChild(li);
 
-      if (io && idx > 3) io.observe(li);
-      else li.querySelectorAll("img[data-src]").forEach(load);
+      li.querySelectorAll("img[data-src]").forEach(function (im) { load(im, idx < 4); });
     });
   }
 
