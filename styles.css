@@ -135,6 +135,17 @@ button { font: inherit; color: inherit; }
 .site-footer__wa svg { color: var(--gold-soft); }
 .site-footer { padding-bottom: 110px; }
 
+.topbar__right { display: flex; align-items: center; gap: 14px; }
+.topbar__social { color: #fff; display: inline-flex; padding: 4px; }
+.topbar__social:hover { color: var(--gold-soft); }
+.site-footer__social {
+  display: flex; width: fit-content; margin: 14px auto 0; align-items: center; gap: 8px;
+  color: #fff; text-decoration: none; font-size: 15px; letter-spacing: .06em;
+  border-bottom: 1px solid var(--gold); padding-bottom: 2px;
+}
+.site-footer__social svg { color: var(--gold-soft); }
+.site-footer__wa { display: flex; width: fit-content; margin-inline: auto; }
+
 /* WhatsApp flotante */
 .wa-float {
   position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 50;
