@@ -210,3 +210,69 @@ button { font: inherit; color: inherit; }
 .detail__hint { margin: 0; font-size: 12px; color: var(--muted); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* ---------- Portada (home) ---------- */
+.announce {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px;
+  padding: 9px var(--pad); background: var(--gold); color: var(--black);
+  text-align: center; text-decoration: none; font-size: 12px; letter-spacing: .06em;
+}
+.announce strong { text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+.announce span { text-decoration: underline; text-underline-offset: 3px; }
+
+.hero { position: relative; overflow: hidden; background: var(--black); color: #fff; }
+.hero__img { display: block; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: 88% center; }
+.hero__content { position: relative; z-index: 1; padding: 30px var(--pad) 44px; text-align: center; }
+.hero__brand { margin: 0 0 8px; font-size: 11px; letter-spacing: .42em; text-transform: uppercase; color: var(--gold-soft); }
+.hero__title {
+  margin: 0; font-family: var(--serif); font-weight: 500; font-style: italic;
+  font-size: clamp(38px, 10vw, 76px); line-height: 1;
+}
+.hero__sub { margin: 10px 0 0; font-family: var(--serif); font-style: italic; font-size: clamp(17px, 4vw, 24px); color: #eee; }
+.hero__rule { display: block; width: 44px; height: 1px; background: var(--gold); margin: 18px auto; }
+.hero__text { margin: 0 auto 22px; max-width: 34ch; font-size: 14px; color: #ddd; }
+.hero__cta {
+  display: inline-block; padding: 15px 30px; background: var(--black); color: #fff;
+  border: 1px solid var(--gold); text-decoration: none;
+  font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase;
+  transition: background .2s, color .2s;
+}
+.hero__cta:hover { background: var(--gold); color: var(--black); }
+
+@media (min-width: 900px) {
+  .hero { min-height: min(78vh, 720px); display: flex; align-items: center; }
+  .hero__img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; object-position: center; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(11,11,11,.92) 0%, rgba(11,11,11,.6) 36%, rgba(11,11,11,0) 62%);
+  }
+  .hero__content { max-width: 620px; padding: 64px 0 64px max(var(--pad), 6vw); text-align: left; }
+  .hero__rule { margin: 22px 0; }
+  .hero__text { margin-left: 0; }
+}
+
+.welcome { background: var(--black); color: #fff; text-align: center; padding: 44px var(--pad) 48px; border-top: 1px solid #222; }
+.welcome__title { margin: 0; font-family: var(--serif); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: clamp(20px, 4.4vw, 30px); }
+.welcome__text { margin: 12px auto 22px; max-width: 46ch; color: #bbb; font-size: 14px; }
+.welcome__cta {
+  display: inline-block; padding: 12px 26px; border: 1px solid #fff; color: #fff; text-decoration: none;
+  font-size: 12px; letter-spacing: .2em; text-transform: uppercase;
+}
+.welcome__cta:hover { border-color: var(--gold); color: var(--gold-soft); }
+
+.gifts { padding: 48px 0 8px; }
+.gifts__head { text-align: center; padding: 0 var(--pad) 20px; }
+.gifts__title { margin: 8px 0 0; font-family: var(--serif); font-weight: 500; font-size: clamp(24px, 5vw, 36px); }
+.gifts__row {
+  list-style: none; margin: 0; padding: 0 var(--pad) 12px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: 62%; gap: 14px;
+  overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
+}
+@media (min-width: 900px) { .gifts__row { grid-auto-columns: 1fr; grid-auto-flow: column; max-width: 1440px; margin: 0 auto; } }
+.gift { scroll-snap-align: start; }
+.gift a { display: block; text-decoration: none; color: inherit; }
+.gift__img { aspect-ratio: 4 / 5; overflow: hidden; background: #111; }
+.gift__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.gift a:hover .gift__img img { transform: scale(1.04); }
+.gift__name { margin: 10px 0 2px; font-family: var(--serif); font-size: 16px; line-height: 1.2; }
+.gift__price { margin: 0; font-size: 13px; color: var(--muted); }

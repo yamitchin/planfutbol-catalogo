@@ -19,6 +19,19 @@
       soldoutHint: "Esta camiseta ya no está disponible.",
       footer: "Pedidos y consultas por WhatsApp.",
       contact: "Escríbenos",
+      announceTitle: "¿Regalo para Navidad?",
+      announceText: "Escríbenos por WhatsApp y te ayudamos a elegir",
+      heroTitle: "Regalos de Navidad",
+      heroSub: "Para el fan que lo tiene todo.",
+      heroText: "Camisetas retro que hicieron historia, listas para regalar.",
+      heroCta: "Ver regalos",
+      heroAlt: "Camisetas retro de Plan Fútbol en una caja de regalo navideña",
+      welcomeTitle: "Bienvenido a Plan Fútbol",
+      welcomeText: "Camisetas de fútbol retro seleccionadas una por una. Football Heritage.",
+      welcomeCta: "Ver todo",
+      giftsKicker: "Navidad",
+      giftsTitle: "Ideas de regalo",
+      giftAlt: function (n) { return n + " en caja de regalo navideña"; },
       generalMsg: "Hola Plan Fútbol, vi su catálogo de camisetas y quiero más información. Por favor contáctame.",
       close: "Cerrar",
       views: ["frente", "espalda", "detalle"],
@@ -46,6 +59,19 @@
       soldoutHint: "This shirt is no longer available.",
       footer: "Orders and enquiries via WhatsApp.",
       contact: "Message us",
+      announceTitle: "Christmas gift?",
+      announceText: "Message us on WhatsApp and we'll help you choose",
+      heroTitle: "Christmas Gifting",
+      heroSub: "For the fan who has everything.",
+      heroText: "Retro shirts that made history, ready to give.",
+      heroCta: "Shop gifts",
+      heroAlt: "Plan Fútbol retro shirts in a Christmas gift box",
+      welcomeTitle: "Welcome to Plan Fútbol",
+      welcomeText: "Retro football shirts, hand-picked one by one. Football Heritage.",
+      welcomeCta: "Shop all",
+      giftsKicker: "Christmas",
+      giftsTitle: "Gift ideas",
+      giftAlt: function (n) { return n + " in a Christmas gift box"; },
       generalMsg: "Hi Plan Fútbol, I saw your shirt catalogue and would like more information. Please contact me.",
       close: "Close",
       views: ["front", "back", "detail"],
@@ -99,7 +125,9 @@
     });
     $("detail-close").setAttribute("aria-label", t("close"));
     updateGeneralWa();
-    if (state.data) { renderFilters(); renderGrid(); if (dlg.open) renderDetail(); }
+    var hero = document.querySelector(".hero__img");
+    if (hero) hero.alt = t("heroAlt");
+    if (state.data) { renderGifts(); renderFilters(); renderGrid(); if (dlg.open) renderDetail(); }
   }
 
   /* ---------- WhatsApp general (botón flotante y pie de página) ---------- */
@@ -183,6 +211,29 @@
       grid.appendChild(li);
 
       li.querySelectorAll("img[data-src]").forEach(function (im) { load(im, idx < 4); });
+    });
+  }
+
+  /* ---------- Ideas de regalo (camisetas con "foto_regalo" en products.json) ---------- */
+  function renderGifts() {
+    var row = $("gifts-row"), wrap = $("gifts");
+    var list = state.data.camisetas.filter(function (p) { return p.foto_regalo && p.disponible !== false; });
+    wrap.hidden = list.length === 0;
+    row.innerHTML = "";
+    list.forEach(function (p) {
+      var li = document.createElement("li");
+      li.className = "gift";
+      var a = document.createElement("a");
+      a.href = "#" + encodeURIComponent(p.id);
+      a.addEventListener("click", function (e) { e.preventDefault(); openDetail(p.id); });
+      var box = document.createElement("div"); box.className = "gift__img";
+      var img = document.createElement("img");
+      img.src = p.foto_regalo; img.alt = t("giftAlt")(name(p)); img.loading = "lazy"; img.width = 752; img.height = 940;
+      box.appendChild(img);
+      var n = document.createElement("p"); n.className = "gift__name"; n.textContent = name(p);
+      var pr = document.createElement("p"); pr.className = "gift__price"; pr.textContent = price(p);
+      a.appendChild(box); a.appendChild(n); a.appendChild(pr);
+      li.appendChild(a); row.appendChild(li);
     });
   }
 
@@ -283,6 +334,7 @@
       state.data = data;
       statusEl.hidden = true;
       updateGeneralWa();
+      renderGifts();
       renderFilters(); renderGrid();
       var id = decodeURIComponent(location.hash.slice(1));
       if (id) openDetail(id, true);

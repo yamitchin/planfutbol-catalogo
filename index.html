@@ -28,9 +28,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
+  <a class="announce js-wa-general" href="https://wa.me/61415564469" target="_blank" rel="noopener">
+    <strong data-i18n="announceTitle">¿Regalo para Navidad?</strong>
+    <span data-i18n="announceText">Escríbenos por WhatsApp y te ayudamos a elegir</span>
+  </a>
   <header class="site-header">
     <div class="topbar">
       <span class="topbar__note" data-i18n="topnote">Camisetas retro</span>
@@ -51,9 +55,35 @@
   </header>
 
   <main>
-    <section class="intro">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__img" src="images/hero-navidad-v2.webp" alt="Camisetas retro de Plan Fútbol en una caja de regalo navideña" width="1200" height="671" fetchpriority="high">
+      <div class="hero__content">
+        <p class="hero__brand">Plan Fútbol</p>
+        <h1 class="hero__title" id="hero-title" data-i18n="heroTitle">Regalos de Navidad</h1>
+        <p class="hero__sub" data-i18n="heroSub">Para el fan que lo tiene todo.</p>
+        <span class="hero__rule" aria-hidden="true"></span>
+        <p class="hero__text" data-i18n="heroText">Camisetas retro que hicieron historia, listas para regalar.</p>
+        <a class="hero__cta" href="#catalogo" data-i18n="heroCta">Ver regalos</a>
+      </div>
+    </section>
+
+    <section class="welcome">
+      <h2 class="welcome__title" data-i18n="welcomeTitle">Bienvenido a Plan Fútbol</h2>
+      <p class="welcome__text" data-i18n="welcomeText">Camisetas de fútbol retro seleccionadas una por una. Football Heritage.</p>
+      <a class="welcome__cta" href="#catalogo" data-i18n="welcomeCta">Ver todo</a>
+    </section>
+
+    <section class="gifts" id="gifts" aria-labelledby="gifts-title" hidden>
+      <div class="gifts__head">
+        <p class="intro__kicker" data-i18n="giftsKicker">Navidad</p>
+        <h2 class="gifts__title" id="gifts-title" data-i18n="giftsTitle">Ideas de regalo</h2>
+      </div>
+      <ul class="gifts__row" id="gifts-row"></ul>
+    </section>
+
+    <section class="intro" id="catalogo">
       <p class="intro__kicker" data-i18n="kicker">Colección retro</p>
-      <h1 class="intro__title" data-i18n="title">Camisetas que hicieron historia</h1>
+      <h2 class="intro__title" data-i18n="title">Camisetas que hicieron historia</h2>
       <p class="intro__count" id="count" aria-live="polite"></p>
     </section>
 
@@ -111,6 +141,6 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=5" defer></script>
 </body>
 </html>
