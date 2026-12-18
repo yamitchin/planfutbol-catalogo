@@ -11,8 +11,13 @@
       "año": 1998,
       "categoría": "Selecciones",
       "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/colombia-1998-valderrama-1.webp", "images/colombia-1998-valderrama-2.webp"],
+      "tallas": [
+        "L"
+      ],
+      "fotos": [
+        "images/colombia-1998-valderrama-1.webp",
+        "images/colombia-1998-valderrama-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -23,8 +28,13 @@
       "año": 1998,
       "categoría": "Selecciones",
       "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/brasil-1998-ronaldo-1.webp", "images/brasil-1998-ronaldo-2.webp"],
+      "tallas": [
+        "L"
+      ],
+      "fotos": [
+        "images/brasil-1998-ronaldo-1.webp",
+        "images/brasil-1998-ronaldo-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -35,8 +45,13 @@
       "año": 1998,
       "categoría": "Selecciones",
       "precio": 65,
-      "tallas": ["M"],
-      "fotos": ["images/francia-1998-zidane-1.webp", "images/francia-1998-zidane-2.webp"],
+      "tallas": [
+        "M"
+      ],
+      "fotos": [
+        "images/francia-1998-zidane-1.webp",
+        "images/francia-1998-zidane-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -47,8 +62,13 @@
       "año": 1990,
       "categoría": "Selecciones",
       "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/alemania-1990-matthaus-1.webp", "images/alemania-1990-matthaus-2.webp"],
+      "tallas": [
+        "L"
+      ],
+      "fotos": [
+        "images/alemania-1990-matthaus-1.webp",
+        "images/alemania-1990-matthaus-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -59,8 +79,14 @@
       "año": 1996,
       "categoría": "Clubes",
       "precio": 65,
-      "tallas": ["M"],
-      "fotos": ["images/milan-1996-baggio-1.webp", "images/milan-1996-baggio-2.webp", "images/milan-1996-baggio-3.webp"],
+      "tallas": [
+        "M"
+      ],
+      "fotos": [
+        "images/milan-1996-baggio-1.webp",
+        "images/milan-1996-baggio-2.webp",
+        "images/milan-1996-baggio-3.webp"
+      ],
       "disponible": true
     },
     {
@@ -71,8 +97,13 @@
       "año": 1996,
       "categoría": "Clubes",
       "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/barcelona-1996-ronaldo-1.webp", "images/barcelona-1996-ronaldo-2.webp"],
+      "tallas": [
+        "L"
+      ],
+      "fotos": [
+        "images/barcelona-1996-ronaldo-1.webp",
+        "images/barcelona-1996-ronaldo-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -83,8 +114,13 @@
       "año": 1998,
       "categoría": "Clubes",
       "precio": 65,
-      "tallas": ["M"],
-      "fotos": ["images/realmadrid-1998-figo-1.webp", "images/realmadrid-1998-figo-2.webp"],
+      "tallas": [
+        "M"
+      ],
+      "fotos": [
+        "images/realmadrid-1998-figo-1.webp",
+        "images/realmadrid-1998-figo-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -95,8 +131,13 @@
       "año": 2002,
       "categoría": "Clubes",
       "precio": 65,
-      "tallas": ["M"],
-      "fotos": ["images/psg-2002-ronaldinho-1.webp", "images/psg-2002-ronaldinho-2.webp"],
+      "tallas": [
+        "M"
+      ],
+      "fotos": [
+        "images/psg-2002-ronaldinho-1.webp",
+        "images/psg-2002-ronaldinho-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -107,8 +148,13 @@
       "año": 2002,
       "categoría": "Clubes",
       "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/juventus-2002-delpiero-1.webp", "images/juventus-2002-delpiero-2.webp"],
+      "tallas": [
+        "L"
+      ],
+      "fotos": [
+        "images/juventus-2002-delpiero-1.webp",
+        "images/juventus-2002-delpiero-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -119,8 +165,13 @@
       "año": 2005,
       "categoría": "Clubes",
       "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/arsenal-2005-henry-1.webp", "images/arsenal-2005-henry-2.webp"],
+      "tallas": [
+        "L"
+      ],
+      "fotos": [
+        "images/arsenal-2005-henry-1.webp",
+        "images/arsenal-2005-henry-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -131,32 +182,32 @@
       "año": 2008,
       "categoría": "Clubes",
       "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/manutd-2008-ronaldo-1.webp", "images/manutd-2008-ronaldo-2.webp", "images/manutd-2008-ronaldo-3.webp"],
+      "tallas": [
+        "L"
+      ],
+      "fotos": [
+        "images/manutd-2008-ronaldo-1.webp",
+        "images/manutd-2008-ronaldo-2.webp",
+        "images/manutd-2008-ronaldo-3.webp"
+      ],
       "disponible": true
     },
     {
-      "id": "santos-2012-neymar-retro",
-      "nombre": "Santos Retro 2012 – Neymar",
-      "nombre_en": "Santos Retro 2012 – Neymar",
-      "equipo": "Santos",
-      "año": 2012,
-      "categoría": "Clubes",
-      "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/santos-2012-neymar-retro-1.webp", "images/santos-2012-neymar-retro-2.webp"],
-      "disponible": true
-    },
-    {
-      "id": "santos-2012-neymar-home",
+      "id": "santos-2012-neymar",
       "nombre": "Santos Local 2012 – Neymar",
       "nombre_en": "Santos Home 2012 – Neymar",
       "equipo": "Santos",
       "año": 2012,
       "categoría": "Clubes",
       "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/santos-2012-neymar-home-1.webp"],
+      "tallas": [
+        "L"
+      ],
+      "fotos": [
+        "images/santos-2012-neymar-home-1.webp",
+        "images/santos-2012-neymar-retro-1.webp",
+        "images/santos-2012-neymar-retro-2.webp"
+      ],
       "disponible": true
     },
     {
@@ -167,8 +218,12 @@
       "año": 2026,
       "categoría": "Otros",
       "precio": 65,
-      "tallas": ["S"],
-      "fotos": ["images/colombia-2026-eqt-1.webp"],
+      "tallas": [
+        "S"
+      ],
+      "fotos": [
+        "images/colombia-2026-eqt-1.webp"
+      ],
       "disponible": true
     },
     {
@@ -179,8 +234,13 @@
       "año": 2026,
       "categoría": "Otros",
       "precio": 65,
-      "tallas": ["L"],
-      "fotos": ["images/intermiami-2026-messi-1.webp", "images/intermiami-2026-messi-2.webp"],
+      "tallas": [
+        "L"
+      ],
+      "fotos": [
+        "images/intermiami-2026-messi-1.webp",
+        "images/intermiami-2026-messi-2.webp"
+      ],
       "disponible": true
     }
   ]
