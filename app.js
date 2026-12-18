@@ -1,0 +1,283 @@
+/* Plan Fútbol — catálogo. Todo el contenido viene de products.json. */
+(function () {
+  "use strict";
+
+  var I18N = {
+    es: {
+      topnote: "Camisetas retro",
+      kicker: "Colección retro",
+      title: "Camisetas que hicieron historia",
+      count: function (n) { return n === 1 ? "1 camiseta" : n + " camisetas"; },
+      all: "Todas",
+      cat: { Clubes: "Clubes", Selecciones: "Selecciones", Otros: "Otros" },
+      soldout: "Agotada",
+      sizes: "Tallas",
+      noSizes: "Consúltanos la talla por WhatsApp.",
+      chooseSize: "Elige tu talla antes de pedir.",
+      order: "Pedir por WhatsApp",
+      orderSoldout: "Agotada",
+      soldoutHint: "Esta camiseta ya no está disponible.",
+      footer: "Pedidos y consultas por WhatsApp.",
+      close: "Cerrar",
+      views: ["frente", "espalda", "detalle"],
+      photo: "foto",
+      loading: "Cargando catálogo…",
+      error: "No se pudo cargar el catálogo. Recarga la página.",
+      msg: function (p, size) {
+        return "Hola Plan Fútbol, me interesa la camiseta " + p + (size ? " (talla " + size + ")" : "") +
+          ". Por favor contáctame.";
+      }
+    },
+    en: {
+      topnote: "Retro football shirts",
+      kicker: "Retro collection",
+      title: "Shirts that made history",
+      count: function (n) { return n === 1 ? "1 shirt" : n + " shirts"; },
+      all: "All",
+      cat: { Clubes: "Clubs", Selecciones: "National teams", Otros: "Other" },
+      soldout: "Sold out",
+      sizes: "Sizes",
+      noSizes: "Ask us about sizes on WhatsApp.",
+      chooseSize: "Pick your size before ordering.",
+      order: "Order on WhatsApp",
+      orderSoldout: "Sold out",
+      soldoutHint: "This shirt is no longer available.",
+      footer: "Orders and enquiries via WhatsApp.",
+      close: "Close",
+      views: ["front", "back", "detail"],
+      photo: "photo",
+      loading: "Loading catalogue…",
+      error: "The catalogue could not be loaded. Please refresh.",
+      msg: function (p, size) {
+        return "Hi Plan Fútbol, I'm interested in the " + p + " shirt" + (size ? " (size " + size + ")" : "") +
+          ". Please contact me.";
+      }
+    }
+  };
+
+  var state = { lang: "es", data: null, filter: "all", current: null, photo: 0, size: null };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $("grid"), filters = $("filters"), statusEl = $("status"), countEl = $("count");
+  var dlg = $("detail");
+
+  function t(key) { return I18N[state.lang][key]; }
+  function name(p) { return (state.lang === "en" && p.nombre_en) || p.nombre; }
+  function price(p) {
+    var amount = typeof p.precio === "number" ? p.precio : state.data.precio_por_defecto;
+    var cur = state.data.moneda || "AUD";
+    return "$" + amount + " " + cur;
+  }
+  function catLabel(c) { return (t("cat")[c]) || c; }
+  function altFor(p, i) {
+    var v = t("views")[i] || (t("photo") + " " + (i + 1));
+    return name(p) + " — " + v;
+  }
+
+  /* ---------- Idioma ---------- */
+  function initialLang() {
+    try {
+      var saved = localStorage.getItem("pf-lang");
+      if (saved === "es" || saved === "en") return saved;
+    } catch (e) {}
+    return "es";
+  }
+  function setLang(lang) {
+    state.lang = lang;
+    document.documentElement.lang = lang;
+    try { localStorage.setItem("pf-lang", lang); } catch (e) {}
+    document.querySelectorAll(".lang__btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    });
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var v = t(el.dataset.i18n);
+      if (typeof v === "string") el.textContent = v;
+    });
+    $("detail-close").setAttribute("aria-label", t("close"));
+    if (state.data) { renderFilters(); renderGrid(); if (dlg.open) renderDetail(); }
+  }
+
+  /* ---------- Carga diferida ---------- */
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.querySelectorAll("img[data-src]").forEach(load);
+      io.unobserve(en.target);
+    });
+  }, { rootMargin: "300px 0px" }) : null;
+
+  function load(img) {
+    img.addEventListener("load", function () { img.classList.add("is-loaded"); }, { once: true });
+    img.src = img.dataset.src;
+    img.removeAttribute("data-src");
+  }
+
+  /* ---------- Render ---------- */
+  function renderFilters() {
+    var cats = [];
+    state.data.camisetas.forEach(function (p) { if (cats.indexOf(p["categoría"]) < 0) cats.push(p["categoría"]); });
+    var order = ["Selecciones", "Clubes", "Otros"];
+    cats.sort(function (a, b) { return (order.indexOf(a) + 99) % 99 - (order.indexOf(b) + 99) % 99; });
+    filters.innerHTML = "";
+    [["all", t("all")]].concat(cats.map(function (c) { return [c, catLabel(c)]; })).forEach(function (f) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.textContent = f[1];
+      b.setAttribute("aria-pressed", String(state.filter === f[0]));
+      b.addEventListener("click", function () { state.filter = f[0]; renderFilters(); renderGrid(); });
+      filters.appendChild(b);
+    });
+  }
+
+  function renderGrid() {
+    var list = state.data.camisetas.filter(function (p) {
+      return state.filter === "all" || p["categoría"] === state.filter;
+    });
+    countEl.textContent = t("count")(list.length);
+    grid.innerHTML = "";
+    list.forEach(function (p, idx) {
+      var li = document.createElement("li");
+      li.className = "card" + (p.disponible === false ? " is-soldout" : "");
+      li.dataset.id = p.id;
+
+      var btn = document.createElement("button");
+      btn.type = "button"; btn.className = "card__btn";
+      btn.setAttribute("aria-haspopup", "dialog");
+
+      var media = document.createElement("div");
+      media.className = "card__media";
+      var img = document.createElement("img");
+      img.alt = altFor(p, 0); img.width = 800; img.height = 1000; img.decoding = "async";
+      img.dataset.src = p.fotos[0];
+      media.appendChild(img);
+      if (p.fotos[1]) {
+        var img2 = document.createElement("img");
+        img2.className = "alt-img"; img2.alt = ""; img2.setAttribute("aria-hidden", "true");
+        img2.width = 800; img2.height = 1000; img2.decoding = "async";
+        img2.dataset.src = p.fotos[1];
+        media.appendChild(img2);
+      }
+      if (p.disponible === false) {
+        var badge = document.createElement("span");
+        badge.className = "badge badge--soldout"; badge.textContent = t("soldout");
+        media.appendChild(badge);
+      }
+
+      var body = document.createElement("div");
+      body.className = "card__body";
+      body.innerHTML = '<p class="card__meta"></p><h3 class="card__title"></h3><p class="card__price"></p>';
+      body.querySelector(".card__meta").textContent = p.equipo + " · " + p["año"];
+      body.querySelector(".card__title").textContent = name(p);
+      body.querySelector(".card__price").textContent = p.disponible === false ? t("soldout") : price(p);
+
+      btn.appendChild(media); btn.appendChild(body);
+      btn.addEventListener("click", function () { openDetail(p.id); });
+      li.appendChild(btn);
+      grid.appendChild(li);
+
+      if (io && idx > 3) io.observe(li);
+      else li.querySelectorAll("img[data-src]").forEach(load);
+    });
+  }
+
+  /* ---------- Detalle ---------- */
+  function find(id) {
+    for (var i = 0; i < state.data.camisetas.length; i++) if (state.data.camisetas[i].id === id) return state.data.camisetas[i];
+    return null;
+  }
+
+  function openDetail(id, fromHash) {
+    var p = find(id);
+    if (!p) return;
+    state.current = p; state.photo = 0;
+    state.size = p.tallas && p.tallas.length === 1 ? p.tallas[0] : null;
+    renderDetail();
+    if (!dlg.open) dlg.showModal();
+    if (!fromHash) history.replaceState(null, "", "#" + encodeURIComponent(p.id));
+  }
+
+  function closeDetail() {
+    if (dlg.open) dlg.close();
+  }
+
+  function renderDetail() {
+    var p = state.current, soldout = p.disponible === false;
+    var img = $("detail-img");
+    img.src = p.fotos[state.photo]; img.alt = altFor(p, state.photo);
+
+    $("detail-soldout").hidden = !soldout;
+    $("detail-meta").textContent = p.equipo + " · " + p["año"] + " · " + catLabel(p["categoría"]);
+    $("detail-title").textContent = name(p);
+    $("detail-price").textContent = price(p);
+
+    var thumbs = $("detail-thumbs");
+    thumbs.innerHTML = "";
+    if (p.fotos.length > 1) p.fotos.forEach(function (src, i) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "thumb"; b.setAttribute("role", "listitem");
+      b.setAttribute("aria-label", altFor(p, i));
+      if (i === state.photo) b.setAttribute("aria-current", "true");
+      var ti = document.createElement("img"); ti.src = src; ti.alt = ""; ti.loading = "lazy"; ti.width = 64; ti.height = 64;
+      b.appendChild(ti);
+      b.addEventListener("click", function () { state.photo = i; renderDetail(); });
+      thumbs.appendChild(b);
+    });
+
+    var sizes = $("detail-sizes");
+    sizes.innerHTML = "";
+    if (p.tallas && p.tallas.length) {
+      p.tallas.forEach(function (s) {
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "size"; b.textContent = s;
+        b.setAttribute("role", "radio");
+        b.setAttribute("aria-checked", String(state.size === s));
+        b.disabled = soldout;
+        b.addEventListener("click", function () { state.size = s; renderDetail(); });
+        sizes.appendChild(b);
+      });
+    } else {
+      var note = document.createElement("p");
+      note.className = "size-note"; note.textContent = t("noSizes");
+      sizes.appendChild(note);
+    }
+
+    var wa = $("detail-wa"), hint = $("detail-hint");
+    $("detail-wa-label").textContent = soldout ? t("orderSoldout") : t("order");
+    if (soldout) {
+      wa.setAttribute("aria-disabled", "true"); wa.removeAttribute("href"); wa.tabIndex = -1;
+      hint.textContent = t("soldoutHint");
+    } else {
+      var label = name(p);
+      wa.removeAttribute("aria-disabled"); wa.tabIndex = 0;
+      wa.href = "https://wa.me/" + state.data.whatsapp + "?text=" + encodeURIComponent(t("msg")(label, state.size));
+      hint.textContent = p.tallas && p.tallas.length > 1 && !state.size ? t("chooseSize") : "";
+    }
+  }
+
+  /* ---------- Eventos ---------- */
+  document.querySelectorAll(".lang__btn").forEach(function (b) {
+    b.addEventListener("click", function () { setLang(b.dataset.lang); });
+  });
+  $("detail-close").addEventListener("click", closeDetail);
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) closeDetail(); });
+  dlg.addEventListener("close", function () {
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+  });
+  window.addEventListener("hashchange", function () {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (id) openDetail(id, true); else closeDetail();
+  });
+
+  /* ---------- Inicio ---------- */
+  setLang(initialLang());
+  statusEl.hidden = false; statusEl.textContent = t("loading");
+  fetch("products.json", { cache: "no-cache" })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (data) {
+      state.data = data;
+      statusEl.hidden = true;
+      renderFilters(); renderGrid();
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (id) openDetail(id, true);
+    })
+    .catch(function () { statusEl.hidden = false; statusEl.textContent = t("error"); });
+})();

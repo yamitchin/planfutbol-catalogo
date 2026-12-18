@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plan Fútbol — Football Heritage</title>
+  <meta name="description" content="Camisetas de fútbol retro seleccionadas a mano. Catálogo Plan Fútbol — Football Heritage.">
+  <meta name="theme-color" content="#0b0b0b">
+
+  <!-- Vista previa al compartir (WhatsApp, Instagram, Facebook, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Plan Fútbol">
+  <meta property="og:title" content="Plan Fútbol — Football Heritage">
+  <meta property="og:description" content="Camisetas de fútbol retro. Pide la tuya por WhatsApp.">
+  <meta property="og:url" content="https://yamitchin.github.io/planfutbol-catalogo/">
+  <meta property="og:image" content="https://yamitchin.github.io/planfutbol-catalogo/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Escudo Plan Fútbol — Football Heritage">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Plan Fútbol — Football Heritage">
+  <meta name="twitter:description" content="Camisetas de fútbol retro. Pide la tuya por WhatsApp.">
+  <meta name="twitter:image" content="https://yamitchin.github.io/planfutbol-catalogo/assets/og-image.jpg">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="topbar">
+      <span class="topbar__note" data-i18n="topnote">Camisetas retro</span>
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" class="lang__btn" data-lang="es" aria-pressed="true">ES</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <a class="brand" href="./" aria-label="Plan Fútbol — inicio">
+      <img class="brand__crest" src="assets/logo-crest.webp" alt="" width="64" height="76">
+      <span class="brand__name">Plan Fútbol</span>
+      <span class="brand__tag">Football Heritage</span>
+    </a>
+  </header>
+
+  <main>
+    <section class="intro">
+      <p class="intro__kicker" data-i18n="kicker">Colección retro</p>
+      <h1 class="intro__title" data-i18n="title">Camisetas que hicieron historia</h1>
+      <p class="intro__count" id="count" aria-live="polite"></p>
+    </section>
+
+    <nav class="filters" id="filters" aria-label="Categorías"></nav>
+
+    <ul class="grid" id="grid" aria-live="polite"></ul>
+    <p class="status" id="status" hidden></p>
+  </main>
+
+  <footer class="site-footer">
+    <span class="rule" aria-hidden="true"></span>
+    <p class="site-footer__brand">Plan Fútbol · Football Heritage</p>
+    <p class="site-footer__note" data-i18n="footer">Pedidos y consultas por WhatsApp.</p>
+  </footer>
+
+  <!-- Detalle de producto -->
+  <dialog class="detail" id="detail" aria-labelledby="detail-title">
+    <div class="detail__inner">
+      <button type="button" class="detail__close" id="detail-close" aria-label="Cerrar">&times;</button>
+      <div class="detail__gallery">
+        <div class="detail__main">
+          <img id="detail-img" src="" alt="" width="1000" height="1000">
+          <span class="badge badge--soldout" id="detail-soldout" hidden data-i18n="soldout">Agotada</span>
+        </div>
+        <div class="detail__thumbs" id="detail-thumbs" role="list"></div>
+      </div>
+      <div class="detail__info">
+        <p class="detail__meta" id="detail-meta"></p>
+        <h2 class="detail__title" id="detail-title"></h2>
+        <p class="detail__price" id="detail-price"></p>
+        <div class="detail__sizes">
+          <p class="label" data-i18n="sizes">Tallas</p>
+          <div class="sizes" id="detail-sizes" role="radiogroup"></div>
+        </div>
+        <a class="btn-wa" id="detail-wa" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          <span id="detail-wa-label" data-i18n="order">Pedir por WhatsApp</span>
+        </a>
+        <p class="detail__hint" id="detail-hint"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
