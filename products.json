@@ -1,6 +1,6 @@
 {
   "moneda": "AUD",
-  "precio_por_defecto": 65,
+  "precio_por_defecto": 60,
   "precio_regalo": 70,
   "whatsapp": "61415564469",
   "camisetas": [
@@ -11,7 +11,7 @@
       "equipo": "Colombia",
       "año": 1998,
       "categoría": "Selecciones",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "L"
       ],
@@ -29,7 +29,7 @@
       "equipo": "Brasil",
       "año": 1998,
       "categoría": "Selecciones",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "L"
       ],
@@ -46,7 +46,7 @@
       "equipo": "Francia",
       "año": 1998,
       "categoría": "Selecciones",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "M"
       ],
@@ -63,7 +63,7 @@
       "equipo": "Alemania",
       "año": 1990,
       "categoría": "Selecciones",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "L"
       ],
@@ -81,7 +81,7 @@
       "equipo": "AC Milan",
       "año": 1996,
       "categoría": "Clubes",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "M"
       ],
@@ -99,7 +99,7 @@
       "equipo": "Barcelona",
       "año": 1996,
       "categoría": "Clubes",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "L"
       ],
@@ -116,7 +116,7 @@
       "equipo": "Real Madrid",
       "año": 1998,
       "categoría": "Clubes",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "M"
       ],
@@ -133,7 +133,7 @@
       "equipo": "PSG",
       "año": 2002,
       "categoría": "Clubes",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "M"
       ],
@@ -151,7 +151,7 @@
       "equipo": "Juventus",
       "año": 2002,
       "categoría": "Clubes",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "L"
       ],
@@ -169,7 +169,7 @@
       "equipo": "Arsenal",
       "año": 2005,
       "categoría": "Clubes",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "L"
       ],
@@ -187,7 +187,7 @@
       "equipo": "Manchester United",
       "año": 2008,
       "categoría": "Clubes",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "L"
       ],
@@ -205,7 +205,7 @@
       "equipo": "Santos",
       "año": 2012,
       "categoría": "Clubes",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "L"
       ],
@@ -223,7 +223,7 @@
       "equipo": "Colombia",
       "año": 2026,
       "categoría": "Otros",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "S"
       ],
@@ -239,7 +239,7 @@
       "equipo": "Australia",
       "año": 2026,
       "categoría": "Otros",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "M"
       ],
@@ -256,7 +256,7 @@
       "equipo": "Inter Miami",
       "año": 2026,
       "categoría": "Otros",
-      "precio": 65,
+      "precio": 60,
       "tallas": [
         "L"
       ],
