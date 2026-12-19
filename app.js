@@ -32,15 +32,18 @@
       giftsKicker: "Navidad",
       giftsTitle: "Ideas de regalo",
       giftAlt: function (n) { return n + " en caja de regalo navideña"; },
+      combo: "Combo regalo",
+      single: "Solo camiseta",
+      optionsLabel: "Opción",
       generalMsg: "Hola Plan Fútbol, vi su catálogo de camisetas y quiero más información. Por favor contáctame.",
       close: "Cerrar",
       views: ["frente", "espalda", "detalle"],
       photo: "foto",
       loading: "Cargando catálogo…",
       error: "No se pudo cargar el catálogo. Recarga la página.",
-      msg: function (p, size) {
-        return "Hola Plan Fútbol, me interesa la camiseta " + p + (size ? " (talla " + size + ")" : "") +
-          ". Por favor contáctame.";
+      msg: function (p, size, combo) {
+        return "Hola Plan Fútbol, me interesa " + (combo ? "el combo regalo de la camiseta " : "la camiseta ") + p +
+          (size ? " (talla " + size + ")" : "") + ". Por favor contáctame.";
       }
     },
     en: {
@@ -72,20 +75,23 @@
       giftsKicker: "Christmas",
       giftsTitle: "Gift ideas",
       giftAlt: function (n) { return n + " in a Christmas gift box"; },
+      combo: "Gift combo",
+      single: "Shirt only",
+      optionsLabel: "Option",
       generalMsg: "Hi Plan Fútbol, I saw your shirt catalogue and would like more information. Please contact me.",
       close: "Close",
       views: ["front", "back", "detail"],
       photo: "photo",
       loading: "Loading catalogue…",
       error: "The catalogue could not be loaded. Please refresh.",
-      msg: function (p, size) {
-        return "Hi Plan Fútbol, I'm interested in the " + p + " shirt" + (size ? " (size " + size + ")" : "") +
-          ". Please contact me.";
+      msg: function (p, size, combo) {
+        return "Hi Plan Fútbol, I'm interested in the " + (combo ? "gift combo of the " : "") + p + " shirt" +
+          (size ? " (size " + size + ")" : "") + ". Please contact me.";
       }
     }
   };
 
-  var state = { lang: "es", data: null, filter: "all", current: null, photo: 0, size: null };
+  var state = { lang: "es", data: null, filter: "all", current: null, photo: 0, size: null, combo: false };
 
   var $ = function (id) { return document.getElementById(id); };
   var grid = $("grid"), filters = $("filters"), statusEl = $("status"), countEl = $("count");
@@ -93,11 +99,17 @@
 
   function t(key) { return I18N[state.lang][key]; }
   function name(p) { return (state.lang === "en" && p.nombre_en) || p.nombre; }
+  function money(amount) { return "$" + amount + " " + (state.data.moneda || "AUD"); }
   function price(p) {
-    var amount = typeof p.precio === "number" ? p.precio : state.data.precio_por_defecto;
-    var cur = state.data.moneda || "AUD";
-    return "$" + amount + " " + cur;
+    return money(typeof p.precio === "number" ? p.precio : state.data.precio_por_defecto);
   }
+  /* Combo regalo: solo camisetas con "foto_regalo"; precio en "precio_regalo" (camiseta o general). */
+  function comboPrice(p) {
+    if (!p.foto_regalo) return null;
+    var v = typeof p.precio_regalo === "number" ? p.precio_regalo : state.data.precio_regalo;
+    return typeof v === "number" ? v : null;
+  }
+  function detailPhotos(p) { return state.combo && p.foto_regalo ? [p.foto_regalo].concat(p.fotos) : p.fotos; }
   function catLabel(c) { return (t("cat")[c]) || c; }
   function altFor(p, i) {
     var v = t("views")[i] || (t("photo") + " " + (i + 1));
@@ -225,13 +237,14 @@
       li.className = "gift";
       var a = document.createElement("a");
       a.href = "#" + encodeURIComponent(p.id);
-      a.addEventListener("click", function (e) { e.preventDefault(); openDetail(p.id); });
+      a.addEventListener("click", function (e) { e.preventDefault(); openDetail(p.id, false, true); });
       var box = document.createElement("div"); box.className = "gift__img";
       var img = document.createElement("img");
       img.src = p.foto_regalo; img.alt = t("giftAlt")(name(p)); img.loading = "lazy"; img.width = 752; img.height = 940;
       box.appendChild(img);
       var n = document.createElement("p"); n.className = "gift__name"; n.textContent = name(p);
-      var pr = document.createElement("p"); pr.className = "gift__price"; pr.textContent = price(p);
+      var pr = document.createElement("p"); pr.className = "gift__price";
+      pr.textContent = comboPrice(p) != null ? t("combo") + " · " + money(comboPrice(p)) : price(p);
       a.appendChild(box); a.appendChild(n); a.appendChild(pr);
       li.appendChild(a); row.appendChild(li);
     });
@@ -243,10 +256,11 @@
     return null;
   }
 
-  function openDetail(id, fromHash) {
+  function openDetail(id, fromHash, combo) {
     var p = find(id);
     if (!p) return;
     state.current = p; state.photo = 0;
+    state.combo = !!combo && comboPrice(p) != null;
     state.size = p.tallas && p.tallas.length === 1 ? p.tallas[0] : null;
     renderDetail();
     if (!dlg.open) dlg.showModal();
@@ -259,20 +273,35 @@
 
   function renderDetail() {
     var p = state.current, soldout = p.disponible === false;
+    var photos = detailPhotos(p), off = photos.length - p.fotos.length;
+    var altAt = function (i) { return i < off ? t("giftAlt")(name(p)) : altFor(p, i - off); };
     var img = $("detail-img");
-    img.src = p.fotos[state.photo]; img.alt = altFor(p, state.photo);
+    img.src = photos[state.photo]; img.alt = altAt(state.photo);
 
     $("detail-soldout").hidden = !soldout;
     $("detail-meta").textContent = p.equipo + " · " + p["año"] + " · " + catLabel(p["categoría"]);
     $("detail-title").textContent = name(p);
-    $("detail-price").textContent = price(p);
+    var cp = comboPrice(p);
+    $("detail-price").textContent = state.combo ? money(cp) + " · " + t("combo") : price(p);
+
+    var optWrap = $("detail-options"), opts = $("detail-opts");
+    opts.innerHTML = "";
+    optWrap.hidden = cp == null || soldout;
+    if (cp != null && !soldout) [[false, t("single") + " · " + price(p)], [true, t("combo") + " · " + money(cp)]].forEach(function (o) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "size size--opt"; b.textContent = o[1];
+      b.setAttribute("role", "radio");
+      b.setAttribute("aria-checked", String(state.combo === o[0]));
+      b.addEventListener("click", function () { state.combo = o[0]; state.photo = 0; renderDetail(); });
+      opts.appendChild(b);
+    });
 
     var thumbs = $("detail-thumbs");
     thumbs.innerHTML = "";
-    if (p.fotos.length > 1) p.fotos.forEach(function (src, i) {
+    if (photos.length > 1) photos.forEach(function (src, i) {
       var b = document.createElement("button");
       b.type = "button"; b.className = "thumb"; b.setAttribute("role", "listitem");
-      b.setAttribute("aria-label", altFor(p, i));
+      b.setAttribute("aria-label", altAt(i));
       if (i === state.photo) b.setAttribute("aria-current", "true");
       var ti = document.createElement("img"); ti.src = src; ti.alt = ""; ti.loading = "lazy"; ti.width = 64; ti.height = 64;
       b.appendChild(ti);
@@ -306,7 +335,7 @@
     } else {
       var label = name(p);
       wa.removeAttribute("aria-disabled"); wa.tabIndex = 0;
-      wa.href = "https://wa.me/" + waNumber() + "?text=" + encodeURIComponent(t("msg")(label, state.size));
+      wa.href = "https://wa.me/" + waNumber() + "?text=" + encodeURIComponent(t("msg")(label, state.size, state.combo));
       hint.textContent = p.tallas && p.tallas.length > 1 && !state.size ? t("chooseSize") : "";
     }
   }

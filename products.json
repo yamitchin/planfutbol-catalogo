@@ -1,6 +1,7 @@
 {
   "moneda": "AUD",
   "precio_por_defecto": 65,
+  "precio_regalo": 70,
   "whatsapp": "61415564469",
   "camisetas": [
     {

@@ -7,6 +7,7 @@ Todo está en **`products.json`**:
 
 - **Marcar como agotada:** cambia `"disponible": true` por `"disponible": false`.
 - **Cambiar precio:** edita `"precio"` de esa camiseta.
+- **Combo regalo:** las camisetas con `"foto_regalo"` salen en "Ideas de regalo" con la opción combo. Su precio general es `"precio_regalo"` (arriba del archivo, hoy 70). Para cambiarlo solo en una camiseta, ponle `"precio_regalo"` a esa camiseta.
 - **Tallas:** lista entre corchetes, p. ej. `"tallas": ["S", "M"]`. Vacía `[]` muestra "Consúltanos la talla".
 - **Categorías:** `"Selecciones"`, `"Clubes"` u `"Otros"`.
 - **Agregar una camiseta:** copia un bloque `{ ... }`, cambia el `id` (único, sin espacios), los textos y las rutas de `fotos`. Separa los bloques con coma.
